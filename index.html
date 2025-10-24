@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صيدلية متعب</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="top-banner">شحن مجاني للطلبات فوق 299 ريال</div>
+  <div class="navbar">
+    <img src="la.jpg" alt="شعار صيدلية متعب" class="logo">
+    <input type="text" placeholder="ابحث ضمن أكثر من 33000 منتج" class="search-box">
+  </div>
+</header>
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="offer-text">
+      <h2>تسوّق من أحلى تشكيلة <span>مكياج وعطور</span></h2>
+      <p>وإذا شريتي بـ <strong>500 ريال</strong> يرجع لك <strong>45 ريال</strong> مباشرة!</p>
+      <button id="shopBtn" class="shop-btn">تسوّق الآن</button>
+    </div>
+    <img src="la.jpg" alt="منتجات صيدلية متعب" class="hero-img">
+  </div>
+</section>
+<section id="products" class="page">
+  <h2>منتجاتنا</h2>
+  <div class="product-grid" id="productGrid">
+  </div>
+</section>
+<section id="categories" class="page">
+  <h2>الأقسام</h2>
+  <ul>
+    <li class="category" data-category="skincare">العناية بالبشرة</li>
+    <li class="category" data-category="perfume">العطور</li>
+    <li class="category" data-category="makeup">مستحضرات التجميل</li>
+    <li class="category" data-category="medicine">الأدوية</li>
+  </ul>
+</section>
+<section id="search" class="page">
+  <h2>البحث</h2>
+  <input type="text" class="search-input" placeholder="اكتب اسم المنتج...">
+</section>
+<section id="cart" class="page">
+  <h2>سلتك</h2>
+  <p>لا توجد منتجات حالياً.</p>
+</section>
+<section id="account" class="page">
+  <h2>حسابي</h2>
+  <div class="account-menu">
+    <button id="accountBtn">عرض القائمة ▾</button>
+    <div id="accountDropdown" class="dropdown-content">
+      <p>طلباتي 🛍</p>
+      <p>المفضلة ❤</p>
+      <p>رقم التواصل: 0532270363</p>
+      <p>الإيميل: muteb@pharma.com</p>
+      <p>تسجيل الخروج 🚪</p>
+    </div>
+  </div>
+</section>
+<section id="contact" class="page">
+  <h2>تواصل معنا</h2>
+  <a href="https://wa.me/966532270363" target="_blank" class="whatsapp-btn">واتساب</a>
+</section>
+<nav class="bottom-nav">
+  <a href="#" class="nav-btn active" data-target="home">🏠<p>الرئيسية</p></a>
+  <a href="#" class="nav-btn" data-target="categories">🗂<p>الأقسام</p></a>
+  <a href="#" class="nav-btn" data-target="search">🔍<p>البحث</p></a>
+  <a href="#" class="nav-btn" data-target="cart">🛒<p>السلة</p></a>
+  <a href="#" class="nav-btn" data-target="account">👤<p>حسابي</p></a>
+  <a href="#" class="nav-btn" data-target="contact">💬<p>تواصل</p></a>
+</nav>
+<footer>
+  <p>© 2025 جميع الحقوق محفوظة - صيدلية متعب</p>
+</footer>
+<script>
+const pages = document.querySelectorAll('.page');
+const navBtns = document.querySelectorAll('.nav-btn');
+
+navBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    navBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.getAttribute('data-target');
+    pages.forEach(page => {
+      page.classList.remove('active');
+      if (page.id === target) page.classList.add('active');
+    });
+  });
+});
+document.getElementById('shopBtn').addEventListener('click', () => {
+  pages.forEach(p => p.classList.remove('active'));
+  document.getElementById('products').classList.add('active');
+});
+const accountBtn = document.getElementById('accountBtn');
+const dropdown = document.getElementById('accountDropdown');
+accountBtn.addEventListener('click', () => dropdown.classList.toggle('show'));
+window.addEventListener('click', (e) => {
+  if (!e.target.matches('#accountBtn')) dropdown.classList.remove('show');
+});
+const products = [
+  {name: "عطر لابيل للرجال", img: "ad.jpg", category: "perfume"},
+  {name: "يوسرين", img: "ys.jpg", category: "skincare"},
+  {name: "بنادول", img: "lq.jpg", category: "medicine"},
+  {name: "كريم ترطيب", img: "rr.jpg", category: "skincare"},
+  {name: "عطر فاخر", img: "ff.jpg", category: "perfume"},
+  {name: "فيتامينات", img: "fw.jpg", category: "medicine"},
+  {name: "ديتول غسول لليدين", img: "ss.jpg", category: "skincare"},
+  {name: "شامبو", img: "sa.jpg", category: "skincare"},
+  {name: "غسول ومقشر  للوجه", img: "ms.jpg", category: "skincare"},
+  {name: "لوشن للجسم", img: "mm.jpg", category: "skincare"},
+  {name: "كريم يدين", img: "ll.jpg", category: "skincare"},
+  {name: "فيتامين", img: "ds.jpg", category: "makeup"},
+  {name: "معجون أسنان", img: "mn.jpg", category: "skincare"},
+  {name: "غسول وجه", img: "ra.jpg", category: "skincare"},
+  {name: "بلسم شعر", img: "bk.jpg", category: "skincare"},
+];
+const productGrid = document.getElementById('productGrid');
+function showProducts(filtered = products) {
+  productGrid.innerHTML = '';
+  filtered.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'product';
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.name}">
+      <p>${item.name}</p>
+      <button>إضافة للسلة</button>
+    `;
+    productGrid.appendChild(div);
+  });
+}
+showProducts();
+const categoryItems = document.querySelectorAll('.category');
+categoryItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const cat = item.getAttribute('data-category');
+    pages.forEach(p => p.classList.remove('active'));
+    document.getElementById('products').classList.add('active');
+    showProducts(products.filter(p => p.category === cat));
+  });
+});
+</script>
+</body>
+</html>
